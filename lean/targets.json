@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111512-C092-HannaA323689SquareIndexParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the coefficients $a(N)$ by the ordinary formal generating series of OEIS A323689, with its term of degree zero replaced by $1$.\n\n$$\nA(x)=\\sum_{N\\ge 0}a(N)x^N\n=\\sum_{m\\ge 0}\\frac{(x^m+i)^m}{(1+ix^m)^{m+1}},\n$$\n\nThe imaginary unit is $i$. More precisely, the normalization and the positive-degree coefficients are\n\n$$\na(0)=1,\\qquad\na(N)=\\sum_{m=1}^{N}[x^N]\\frac{(x^m+i)^m}{(1+ix^m)^{m+1}}\\quad(N>0).\n$$\n\nHanna conjectured that odd coefficients occur only at square indices. The entry also asserts oddness at every square index. Prove that for every $N\\in\\mathbb N$,\n\n$$\na(N)\\in\\mathbb Z,\\qquad\na(N)\\text{ is odd}\\iff\\exists r\\in\\mathbb N,\\ N=r^2.\n$$\n\nHere the integer coefficient is identified with its image in $\\mathbb C$.",
+          "title": "Hanna’s square-index parity conjecture for OEIS A323689",
+          "value": "This determines the parity of every coefficient of the Gaussian rational-summand generating series and establishes its integer coefficients. The odd indices are precisely the perfect squares, including zero."
+        },
+        "zh": {
+          "statement": "采用 OEIS A323689 的普通形式生成级数定义系数 $a(N)$，并将零次项系数设为 $1$。\n\n$$\nA(x)=\\sum_{N\\ge 0}a(N)x^N\n=\\sum_{m\\ge 0}\\frac{(x^m+i)^m}{(1+ix^m)^{m+1}},\n$$\n\n其中 $i$ 为虚数单位。准确地说，正规化条件及正次数的系数为\n\n$$\na(0)=1,\\qquad\na(N)=\\sum_{m=1}^{N}[x^N]\\frac{(x^m+i)^m}{(1+ix^m)^{m+1}}\\quad(N>0).\n$$\n\nHanna 猜想奇数系数只出现在平方下标处，条目还断言每个平方下标处的系数均为奇数。证明对每个 $N\\in\\mathbb N$，都有\n\n$$\na(N)\\in\\mathbb Z,\\qquad\na(N)\\text{ 为奇数}\\iff\\exists r\\in\\mathbb N,\\ N=r^2.\n$$\n\n这里将整数系数与其在 $\\mathbb C$ 中的像等同。",
+          "title": "Hanna 的 OEIS A323689 平方下标奇偶性猜想",
+          "value": "该命题确定由含虚数单位的有理函数求和所得生成级数的每个系数的奇偶性，并确立其整数性。奇数系数恰好出现在完全平方数下标处，包括零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A323689, COMMENTS (odd terms conjecture), FORMULA, FORMULAS INVOLVING TERMS (first line, square-index parity), NAME, OFFSET and GENERATING FUNCTIONS (1a).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is the author of the OEIS entry containing the conjecture and square-index parity formula. The TrureTuring team proves the full claim in D5.S1.Recurrence.Algebraic.HannaGaussianSquareParity.result at 1161e97e2525bf5f234321685d4420c8c52f30a4. The local target copies its defining summand, normalized series and proposition. The entry is dated February 14, 2019, and the archived COMMENTS retain the conjectural wording. The exact date on which that sentence was first added has not been established.",
+        "revision": "f953e098c2013d05045e5f190c8cb6e7be9b8788",
+        "sha256": "c2037481cc72b0adce58a4efe70e3b60e4dc0c1fc902c151eab529b27b70f4f0"
+      },
+      "state": "preparing",
+      "target_digest": "f154894c77f7ebf0bc2186a3ca91232cb33643e4bc6ee7389e1d4a4b9396ccef"
+    }
+  }
 }
