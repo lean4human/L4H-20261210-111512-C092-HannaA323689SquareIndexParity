@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=0 the expression is the constant 1/(1+i), which is defined and matters only in degree zero before normalization.",
+      "clause": "rational-summand",
+      "conclusion": "The definition expresses exactly the m-th rational summand in OEIS A323689 FORMULA (1a), without an additional factor in the numerator or an index shift.",
+      "definitions": "X is the formal variable, C Complex.I is the constant imaginary unit, and multiplication by the inverse of the powered denominator expresses the source rational fraction with precisely the same powers.",
+      "dependencies": "Mathlib PowerSeries supplies X, C and inverse over complex coefficients. The remaining summation convention is handled by the distinct series definition.",
+      "hypotheses": "The denominator has constant term 1 before taking its power when m>0, and 1+i when m=0. Both are invertible over the complex numbers.",
+      "nonvacuity": "The rational terms are well-defined formal power series because their denominators have invertible constant coefficient over the complex numbers.",
+      "quantifiers": "The generating formula ranges over natural m starting at zero, and the Lean summand accepts every natural m.",
+      "scope_and_credit": "Hanna’s archived entry NAME line 131 and FORMULA line 251 give the rational expression. The local definition agrees with the pinned TrureTuring summand at lines 35–37.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N=0 the conditional returns one regardless of the rational summands. At N=1 the positive branch includes exactly the first summand. The interval includes m=N.",
+      "clause": "normalized-coefficient-series",
+      "conclusion": "The degree-zero coefficient is assigned one and all positive-degree coefficients are the finite extractions of the exact source summands, as specified by the normalization convention.",
+      "definitions": "The PowerSeries.mk construction sets the coefficient function directly. The coefficient operator coeff N and Finset.Icc implement the source coefficient extraction and finite sum.",
+      "dependencies": "The definition uses the preceding summand and standard Mathlib coefficient and finite-set operations. It introduces no axiom or convergence premise.",
+      "hypotheses": "For N>0 the m=0 term is constant. A term with m>N can have nonconstant powers only at positive multiples of m, so it contributes zero in degree N. No infinite constant sum is needed.",
+      "nonvacuity": "The finite extraction is defined for every natural index and the assigned constant makes the normalized series exist as a concrete formal power series.",
+      "quantifiers": "Every natural coefficient index N is covered by the conditional, and the summation index m ranges over the inclusive natural interval 1 through N in the positive branch.",
+      "scope_and_credit": "Hanna explicitly replaces the constant term in NAME line 131, FORMULA line 249 and EXAMPLE lines 287–301. Pinned upstream A lines 40–42 makes exactly this definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=0 and r=0 occur in the mathematical domain, consistent with the source offset and both parity directions. There is no positive-index restriction.",
+      "clause": "domains-no-extra-hypotheses",
+      "conclusion": "The entire conjunction of integer representation and exact parity is required at every index. The natural root witness means exactly an ordinary nonnegative perfect square.",
+      "definitions": "Lean ℕ includes zero, ℤ is the ordinary integer ring, and the explicit cast embeds that integer into ℂ for comparison with the coefficient.",
+      "dependencies": "Only the natural numbers, integers, complex numbers, parity, and the already defined formal series are needed in the target proposition.",
+      "hypotheses": "The proposition has no antecedent hypothesis on N, on the coefficients, or on r. The positivity condition is used only to define the nonzero branch of the coefficient function.",
+      "nonvacuity": "The domain of indices is inhabited and infinite, and the series is a fixed defined object. Thus universal quantification expresses actual coefficient obligations.",
+      "quantifiers": "N is universally quantified over ℕ and r is existentially quantified over ℕ on the square-index side only. The integer representative z is selected for each N.",
+      "scope_and_credit": "OEIS OFFSET line 184 starts at zero, and COMMENTS and FORMULA lines 204 and 261 explicitly permit k>=0 and n>=0. Upstream claim lines 45–47 has the same domains.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N=0 the integer witness is 1 by normalization. Negative coefficients are permitted because z has type ℤ instead of ℕ.",
+      "clause": "ordinary-integer-coefficients",
+      "conclusion": "The coefficient must be an ordinary integer embedded in the complex coefficient field. This captures integer-valuedness and justifies the parity predicate on that same representative.",
+      "definitions": "Membership of a complex coefficient in the embedded ordinary integers is expressed as equality to the cast (z : ℂ), rather than as Gaussian-integer membership or a real-part assertion.",
+      "dependencies": "The underlying series definition and the canonical integer-to-complex cast in Mathlib suffice to state this mathematical obligation.",
+      "hypotheses": "Integrality is a conclusion with a witness for each coefficient. It is neither assumed in the Lean target nor treated as a hypothesis for proving parity.",
+      "nonvacuity": "The integer embedding into ℂ is injective, so when an integer representative exists its parity is unambiguous. It must match the fixed coefficient.",
+      "quantifiers": "Each natural N has its own existential ordinary integer representative z. The same z is used in the adjacent parity condition.",
+      "scope_and_credit": "The integer sequence, real-coefficient observation in COMMENTS line 200, and ordinary parity assertions in lines 204 and 261 motivate this explicit obligation. TrureTuring claim and result prove it for all N.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero index is included as the square of zero, and non-square indices cannot carry odd integer coefficients. No excluded endpoint changes the claim.",
+      "clause": "only-square-indices-odd",
+      "conclusion": "The forward implication of the biconditional asserts that every odd coefficient occurs at a perfect-square index, exactly the COMMENTS conjecture.",
+      "definitions": "Odd z is ordinary integer oddness, and the right-hand side has the natural equality N=r^2. The z is the same integer witness as in the coefficient equality.",
+      "dependencies": "This direction relies on the canonical integer representative supplied by the conjunction and on natural exponentiation by the numeral two.",
+      "hypotheses": "The conditional direction is intrinsic to the equivalence. The overall target assumes neither oddness nor a square index at the outset.",
+      "nonvacuity": "There are odd coefficients, starting with a(0)=1, so the source property concerns a genuinely nonempty odd support of the fixed sequence.",
+      "quantifiers": "For every natural N, if its integer coefficient is odd, a natural r must exist with N=r squared. The witness belongs to the square-index condition.",
+      "scope_and_credit": "The original conjectural wording is attributed to Paul D. Hanna, COMMENTS third item, archived HTML line 204, and remains open-question registration with a separately credited upstream solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula explicitly includes r=0, whose coefficient is one by the normalization. Positive squares are treated uniformly without an upper bound.",
+      "clause": "every-square-index-odd",
+      "conclusion": "The backward direction captures the first formula involving terms, and together with the conjectured forward implication gives exact square-index support.",
+      "definitions": "The source congruence a(n^2)=1 mod 2 means Odd z for the integer representative of a coefficient at the natural index n squared.",
+      "dependencies": "The reverse direction uses the same complex coefficient and integer representative already required by the target. Ordinary integer oddness agrees with congruence to one modulo two.",
+      "hypotheses": "On-square parity is a required conclusion when a square witness exists. It is not assumed separately to establish the forward implication.",
+      "nonvacuity": "The square-index condition has concrete witnesses at zero and every natural square. The fixed coefficients must meet the oddness condition at all of them.",
+      "quantifiers": "For each natural N and square witness r with N=r^2, the reverse implication requires the coefficient’s integer representative to be odd.",
+      "scope_and_credit": "Hanna’s FORMULA line 261 states a(n^2)=1 (mod 2) for n>=0 and EXAMPLE lines 325–327 repeats exact odd support. The full biconditional has a separately credited proof in TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "07f418b6034eab53f698e3808a958f30150db2869fb13dfad997adddf24db9f8",
+  "repository": "lean4human/L4H-20261210-111512-C092-HannaA323689SquareIndexParity",
+  "reviewer_operation": "site-review-CBSwhhrTaiskGNNYf1AZaTm0NIOXcq4HhlCS6Hx0zAs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the normalized source rational sum, explicitly specifies the constant coefficient and positive-degree coefficient extraction, and quantifies over all natural indices. These definitions match the archived A323689 NAME and FORMULA (1a), including the zero convention reinforced in EXAMPLE. The integer sequence and odd-term assertions are captured by an integer representative of each complex coefficient. COMMENTS line 204 is the only-if direction and FORMULA line 261 the if direction, both with natural square roots including zero. The frozen Lean conjunction and biconditional capture both obligations and all their domains. Independent distinct-value, residue, prime-value and subsequence claims are outside the specifically requested parity target and have recorded separate coordinates.",
+  "source_digest": "c2037481cc72b0adce58a4efe70e3b60e4dc0c1fc902c151eab529b27b70f4f0",
+  "target_id": "proposition"
+}

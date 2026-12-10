@@ -24,6 +24,30 @@
           "value": "该命题确定由含虚数单位的有理函数求和所得生成级数的每个系数的奇偶性，并确立其整数性。奇数系数恰好出现在完全平方数下标处，包括零。"
         }
       },
+      "review": {
+        "boundary_cases": "The definition explicitly assigns a(0)=1 and the square witness r=0. Zero and all positive indices are included. The positive-degree sum includes the endpoint m=N and omits only summands contributing zero at that degree.",
+        "correspondence": {
+          "conclusion": "For every natural N, the degree-N coefficient is the image of an ordinary integer z in ℂ, and z is odd if and only if a natural r exists with N=r^2.",
+          "correspondence": "The frozen summand, series and proposition agree exactly with the upstream definitions after renaming. The forward and reverse implications respectively correspond to archived COMMENTS and FORMULA statements. The conjunction explicitly proves the required integrality.",
+          "definitions": "The numerator is (x^m+i)^m and the denominator is (1+i*x^m)^(m+1) over complex formal power series. The normalized coefficient of degree zero is 1, and positive degrees sum coefficient extractions for 1≤m≤N.",
+          "hypotheses": "There are no additional hypotheses. N and the square witness r range over the natural numbers including zero. The positive-degree condition selects the coefficient definition branch.",
+          "reviewer": "site-review-CBSwhhrTaiskGNNYf1AZaTm0NIOXcq4HhlCS6Hx0zAs",
+          "scope": "The requested target is A323689 integrality and exact square-index parity. Other source claims, including distinct nonzero absolute values, exact residue formulas and subsequence identities, have separate proof obligations. A324300 is the separately registered variant.",
+          "source_statement": "OEIS A323689 NAME and FORMULA (1a) define the normalized rational-summand series. COMMENTS line 204 supplies the off-square conjecture, FORMULA line 261 the on-square oddness formula. The archived sequence is integer-valued and starts at zero."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses standard power series, finite sums, complex imaginary unit, integer embedding and parity. The proof reference is the separately pinned TrureTuring theorem, with final elaboration and verification assigned to service and CI.",
+        "domains": "The index and square witness are natural numbers including zero, the coefficient series lies in PowerSeries ℂ, and parity is applied to its ordinary integer representative in ℤ.",
+        "evidence": {
+          "audit_sha256": "1931815b839b55abf0da36b45ddf3ceb3cc8ab173348c8a549e81892971bd01d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "07f418b6034eab53f698e3808a958f30150db2869fb13dfad997adddf24db9f8"
+        },
+        "nonvacuity": "The denominator has nonzero constant coefficient for every natural m, and each positive degree uses a finite sum, so the defined series exists. No assumed property or inconsistent premise can make its universal assertion vacuous.",
+        "preparer": "site-publication-f953e098c2013d05045e5f190c8cb6e7be9b8788",
+        "reviewer": "site-review-CBSwhhrTaiskGNNYf1AZaTm0NIOXcq4HhlCS6Hx0zAs",
+        "source_sha256": "c2037481cc72b0adce58a4efe70e3b60e4dc0c1fc902c151eab529b27b70f4f0",
+        "target_digest": "f154894c77f7ebf0bc2186a3ca91232cb33643e4bc6ee7389e1d4a4b9396ccef"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "f953e098c2013d05045e5f190c8cb6e7be9b8788",
         "sha256": "c2037481cc72b0adce58a4efe70e3b60e4dc0c1fc902c151eab529b27b70f4f0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f154894c77f7ebf0bc2186a3ca91232cb33643e4bc6ee7389e1d4a4b9396ccef"
     }
   }
