@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "=\\sum_{m\\ge 0}\\frac{(x^m+i)^m}{(1+ix^m)^{m+1}},",
+      "id": "rational-summand",
+      "lean_fragment": "noncomputable def hannaA323689Summand (m : ℕ) : PowerSeries ℂ :=\n  (X ^ m + C Complex.I) ^ m *\n    ((1 + C Complex.I * X ^ m) ^ (m + 1))⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(0)=1,\\qquad\na(N)=\\sum_{m=1}^{N}[x^N]\\frac{(x^m+i)^m}{(1+ix^m)^{m+1}}\\quad(N>0).",
+      "id": "normalized-coefficient-series",
+      "lean_fragment": "noncomputable def hannaA323689Series : PowerSeries ℂ :=\n  mk fun N => if N = 0 then 1 else\n    ∑ m ∈ Finset.Icc 1 N, coeff N (hannaA323689Summand m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both $N$ and $r$ range over $\\mathbb N=\\{0,1,2,\\ldots\\}$. No additional hypotheses are imposed.",
+      "id": "domains-no-extra-hypotheses",
+      "lean_fragment": "∀ N : ℕ, ∃ z : ℤ, coeff N hannaA323689Series = (z : ℂ) ∧\n    (Odd z ↔ ∃ r : ℕ, N = r ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(N)\\in\\mathbb Z,\\qquad",
+      "id": "ordinary-integer-coefficients",
+      "lean_fragment": "∃ z : ℤ, coeff N hannaA323689Series = (z : ℂ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that odd coefficients occur only at square indices.",
+      "id": "only-square-indices-odd",
+      "lean_fragment": "(Odd z ↔ ∃ r : ℕ, N = r ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entry also asserts oddness at every square index.",
+      "id": "every-square-index-odd",
+      "lean_fragment": "(Odd z ↔ ∃ r : ℕ, N = r ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f953e098c2013d05045e5f190c8cb6e7be9b8788",
+  "reading": {
+    "en": {
+      "contribution": "This formal target preserves the precise source summand, constant-coefficient normalization and finite positive-degree coefficient extraction. It requires an ordinary integer representative of every coefficient and the full equivalence between oddness and a perfect-square natural index, including zero.",
+      "credit": "Paul D. Hanna is the author of OEIS A323689, whose author date is February 14, 2019. The date of the first conjectural revision is unverified. The complete formal proof is credited separately to TrureTuring, HannaGaussianSquareParity.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Hanna’s OEIS A323689 takes a normalized sum of rational expressions involving the imaginary unit. The entry conjectures that odd terms occur only at square indices and also states the converse parity congruence. Establishing integral coefficients and the exact odd support explains both assertions.",
+      "statement": "Define the coefficients $a(N)$ by the ordinary formal generating series of OEIS A323689, with its term of degree zero replaced by $1$.\n\n$$\nA(x)=\\sum_{N\\ge 0}a(N)x^N\n=\\sum_{m\\ge 0}\\frac{(x^m+i)^m}{(1+ix^m)^{m+1}},\n$$\n\nThe imaginary unit is $i$. More precisely, the normalization and the positive-degree coefficients are\n\n$$\na(0)=1,\\qquad\na(N)=\\sum_{m=1}^{N}[x^N]\\frac{(x^m+i)^m}{(1+ix^m)^{m+1}}\\quad(N>0).\n$$\n\nHanna conjectured that odd coefficients occur only at square indices. The entry also asserts oddness at every square index. Prove that for every $N\\in\\mathbb N$,\n\n$$\na(N)\\in\\mathbb Z,\\qquad\na(N)\\text{ is odd}\\iff\\exists r\\in\\mathbb N,\\ N=r^2.\n$$\n\nHere the integer coefficient is identified with its image in $\\mathbb C$.",
+      "title": "Hanna’s square-index parity conjecture for OEIS A323689"
+    },
+    "zh": {
+      "contribution": "形式目标忠实保留原式的分子分母、虚数单位、零次系数为一的约定及正次数系数的有限求和。目标要求每个自然数下标的复数系数具有普通整数代表，并且该整数为奇数当且仅当下标是包括零在内的完全平方数。",
+      "credit": "原题出自 Paul D. Hanna 的 OEIS A323689，条目署名日期为 2019 年 2 月 14 日，猜想首次加入日期尚未确定。完整形式化解答归功于 TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中的 HannaGaussianSquareParity.result 声明。",
+      "motivation": "Hanna 的 OEIS A323689 通过含虚数单位的有理式之和定义正规化生成级数。条目的猜想要求奇数项仅出现在完全平方数下标处，公式部分同时给出反向的奇偶性断言。整数性和平方下标处恰为奇数是完整的证明义务。",
+      "statement": "采用 OEIS A323689 的普通形式生成级数定义系数 $a(N)$，并将零次项系数设为 $1$。\n\n$$\nA(x)=\\sum_{N\\ge 0}a(N)x^N\n=\\sum_{m\\ge 0}\\frac{(x^m+i)^m}{(1+ix^m)^{m+1}},\n$$\n\n其中 $i$ 为虚数单位。准确地说，正规化条件及正次数的系数为\n\n$$\na(0)=1,\\qquad\na(N)=\\sum_{m=1}^{N}[x^N]\\frac{(x^m+i)^m}{(1+ix^m)^{m+1}}\\quad(N>0).\n$$\n\nHanna 猜想奇数系数只出现在平方下标处，条目还断言每个平方下标处的系数均为奇数。证明对每个 $N\\in\\mathbb N$，都有\n\n$$\na(N)\\in\\mathbb Z,\\qquad\na(N)\\text{ 为奇数}\\iff\\exists r\\in\\mathbb N,\\ N=r^2.\n$$\n\n这里将整数系数与其在 $\\mathbb C$ 中的像等同。",
+      "title": "Hanna 的 OEIS A323689 平方下标奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111512-C092-HannaA323689SquareIndexParity",
+  "review_scope": {
+    "boundary_cases": "The definition explicitly assigns a(0)=1 and the square witness r=0. Zero and all positive indices are included. The positive-degree sum includes the endpoint m=N and omits only summands contributing zero at that degree.",
+    "correspondence": {
+      "conclusion": "For every natural N, the degree-N coefficient is the image of an ordinary integer z in ℂ, and z is odd if and only if a natural r exists with N=r^2.",
+      "correspondence": "The frozen summand, series and proposition agree exactly with the upstream definitions after renaming. The forward and reverse implications respectively correspond to archived COMMENTS and FORMULA statements. The conjunction explicitly proves the required integrality.",
+      "definitions": "The numerator is (x^m+i)^m and the denominator is (1+i*x^m)^(m+1) over complex formal power series. The normalized coefficient of degree zero is 1, and positive degrees sum coefficient extractions for 1≤m≤N.",
+      "hypotheses": "There are no additional hypotheses. N and the square witness r range over the natural numbers including zero. The positive-degree condition selects the coefficient definition branch.",
+      "reviewer": "site-review-CBSwhhrTaiskGNNYf1AZaTm0NIOXcq4HhlCS6Hx0zAs",
+      "scope": "The requested target is A323689 integrality and exact square-index parity. Other source claims, including distinct nonzero absolute values, exact residue formulas and subsequence identities, have separate proof obligations. A324300 is the separately registered variant.",
+      "source_statement": "OEIS A323689 NAME and FORMULA (1a) define the normalized rational-summand series. COMMENTS line 204 supplies the off-square conjecture, FORMULA line 261 the on-square oddness formula. The archived sequence is integer-valued and starts at zero."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses standard power series, finite sums, complex imaginary unit, integer embedding and parity. The proof reference is the separately pinned TrureTuring theorem, with final elaboration and verification assigned to service and CI.",
+    "domains": "The index and square witness are natural numbers including zero, the coefficient series lies in PowerSeries ℂ, and parity is applied to its ordinary integer representative in ℤ.",
+    "nonvacuity": "The denominator has nonzero constant coefficient for every natural m, and each positive degree uses a finite sum, so the defined series exists. No assumed property or inconsistent premise can make its universal assertion vacuous.",
+    "preparer": "site-publication-f953e098c2013d05045e5f190c8cb6e7be9b8788",
+    "reviewer": "site-review-CBSwhhrTaiskGNNYf1AZaTm0NIOXcq4HhlCS6Hx0zAs",
+    "source_sha256": "c2037481cc72b0adce58a4efe70e3b60e4dc0c1fc902c151eab529b27b70f4f0",
+    "target_digest": "f154894c77f7ebf0bc2186a3ca91232cb33643e4bc6ee7389e1d4a4b9396ccef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A323689, COMMENTS (odd terms conjecture), FORMULA, FORMULAS INVOLVING TERMS (first line, square-index parity), NAME, OFFSET and GENERATING FUNCTIONS (1a).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is the author of the OEIS entry containing the conjecture and square-index parity formula. The TrureTuring team proves the full claim in D5.S1.Recurrence.Algebraic.HannaGaussianSquareParity.result at 1161e97e2525bf5f234321685d4420c8c52f30a4. The local target copies its defining summand, normalized series and proposition. The entry is dated February 14, 2019, and the archived COMMENTS retain the conjectural wording. The exact date on which that sentence was first added has not been established.",
+    "revision": "f953e098c2013d05045e5f190c8cb6e7be9b8788",
+    "sha256": "c2037481cc72b0adce58a4efe70e3b60e4dc0c1fc902c151eab529b27b70f4f0"
+  },
+  "source_digest": "c2037481cc72b0adce58a4efe70e3b60e4dc0c1fc902c151eab529b27b70f4f0",
+  "sources": {
+    "README.md": {
+      "sha256": "c2037481cc72b0adce58a4efe70e3b60e4dc0c1fc902c151eab529b27b70f4f0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\nopen scoped BigOperators\n\nnoncomputable def hannaA323689Summand (m : ℕ) : PowerSeries ℂ :=\n  (X ^ m + C Complex.I) ^ m *\n    ((1 + C Complex.I * X ^ m) ^ (m + 1))⁻¹\n\nnoncomputable def hannaA323689Series : PowerSeries ℂ :=\n  mk fun N => if N = 0 then 1 else\n    ∑ m ∈ Finset.Icc 1 N, coeff N (hannaA323689Summand m)\n\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, ∃ z : ℤ, coeff N hannaA323689Series = (z : ℂ) ∧\n    (Odd z ↔ ∃ r : ℕ, N = r ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "f154894c77f7ebf0bc2186a3ca91232cb33643e4bc6ee7389e1d4a4b9396ccef"
+  },
+  "target_id": "proposition"
+}
